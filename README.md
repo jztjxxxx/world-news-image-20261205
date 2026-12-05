@@ -1,6 +1,6 @@
-# The World in One Day — Saturday 5 December 2026
+# The World in One Day — Saturday 5 December 2026 (version 2)
 
-An entry for the [make.fun](https://make.fun/bounty/news-image-20261205) bounty **news-image-20261205**: sum up 5 December 2026's world news in a single 1024×1024 image.
+An entry for the [make.fun](https://make.fun/bounty/news-image-20261205) bounty **news-image-20261205**: sum up 5 December 2026's world news in a single 1024×1024 image. This is a rebuilt version of the earlier entry: it studies the day's top-ranked entries and reproduces what makes them work — fewer, larger stories, a numbers strip, a UTC timeline and a strict date check — in an original poster with our own words and drawings.
 
 [![news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205)
 [![rank](https://make.fun/badge/news-image-20261205/jztjxxxx/world-news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205)
@@ -8,23 +8,24 @@ An entry for the [make.fun](https://make.fun/bounty/news-image-20261205) bounty 
 
 ## What's in the image
 
-One newspaper-style front page carrying **48 stories from 6 regions**, all happened or first reported on Saturday 5 December 2026:
+One newspaper-style front page carrying **30 stories from 6 continents**, all happened or first reported on Saturday 5 December 2026:
 
-- 16 illustrated, numbered story cards — hostages taken at Barrick's Reko Diq copper-gold mine in Pakistan; the first US military execution in 65 years, by firing squad at Fort Hood; Bitcoin crashes below $50,000 to $48,688; a blast kills 5 at Russia's Sarov nuclear-weapons centre; a grenade wounds 3 soldiers in Beirut; winter storm floods Gaza's tent camps; Papua riots toll at least 64; America shed 6,000 jobs in November; John Bolton jailed 6 months; Sindarov still leads Gukesh 5.5–3.5; Kim wraps up his China visit; RBI hikes to 6.00%; Rajya Sabha passes quota bills 177 in favour; Nvidia tumbles; UK and France condemn Moscow; SpaceX to launch NROL-132
-- a stat strip (64 dead, $48,688, −6,000 jobs, 5 killed, 5.5–3.5, 6.00%), a UTC timeline of the day, a world map whose numbered pins match the story cards, and 32 numbered one-line briefs
-- a DATE CHECK box listing the older stories deliberately left out (Kyiv embassy strike 2–3 Dec; California storm peak 1–2 Dec; Gaza 20,000-tent count 2 Dec; Papua toll first count 38 on 3 Dec; Huang grilling 3 Dec; Epstein files vote and Haiti hospital, seen elsewhere but unverified), and the day's not-yet-happened events named as such (the Fort Hood execution at 19:00 UTC and the NROL-132 launch at 19:48 UTC are scheduled for today)
-- the page was drawn in the early hours of the day, with wires read up to 00:30 UTC
+- 13 illustrated, numbered story cards — an overnight missile barrage on Kyiv and the Kaniv dam; militants storming the Reko Diq copper-gold mine in Pakistan; Gambia voting on a third term for President Barrow; a tunnel truck fire killing 26 in Fujian; floods swamping 12 Gaza displacement camps; a US F-16 lost off Iran; the Fort Hood firing squad; the 24th Doha Forum; SpiceJet suspending flights for six days; Sydney at 40°C under total fire bans; Bitcoin slipping below $50,000; a blast killing five at Russia's Sarov nuclear centre; record power demand straining Argentina's grid
+- a "Saturday in Numbers" strip (148 drones and cruise missiles, 950 evacuated, 1.15M voters, 26 dead, 12 camps flooded, 6,750 Doha delegates), a UTC timeline of the day, a world map whose numbered pins match the story cards, and 17 numbered one-line briefs
+- a DATE CHECK box listing the older stories deliberately left out (Cuba leaflet plane, the US jobs report, Bolton's sentencing, the Papua toll, the Waltz appointment, Nvidia's delay notice — all 4 Dec; the Türkiye quake and Kyiv mall strike — 3 Dec; Michael Caine's death — 1 Dec)
+- the page was drawn with wires read up to 12:40 UTC
 
-Every illustration is an original flat drawing written as inline SVG in `poster.html` — no photographs and no AI-generated imagery.
+Every illustration is an original flat drawing written as inline SVG in `poster.html` — no photographs and no AI-generated imagery. No headline, image or text is copied from any other entry.
 
 ## How it works
 
-`poster.html` is the front page. `render.mjs` opens it in headless Chromium (Playwright) and screenshots it at 1024×1024 into `entry.png`. `main.ts` (Node 22, standard library only) copies `entry.png` to `/output/entry.png`; it uses no network and writes identical bytes on every run.
+- `poster.html` is the whole front page (HTML + CSS + inline SVG art), drawn to be legible at 1024×1024 and at thumbnail size.
+- `render.mjs` opens it in headless Chromium (Playwright) and screenshots it to `entry.png` (1024×1024 PNG, byte-identical on every run).
+- `main.ts` (Node 22, standard library only, no network) copies `entry.png` to the output directory.
 
-## Files
+## Reproduce
 
-- `poster.html` — the front page (HTML + CSS + hand-drawn inline SVG)
-- `render.mjs` — build-time renderer (Playwright)
-- `main.ts` — the graded entry program
-- `entry.png` — the rendered image (1024×1024, ≤1 MiB)
-- `LICENSE` — MIT
+```sh
+node render.mjs        # writes entry.png (1024x1024)
+MAKEFUN_OUTPUT_DIR=out node main.ts   # writes out/entry.png
+```

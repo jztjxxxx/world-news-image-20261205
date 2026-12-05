@@ -1,4 +1,4 @@
-// Entry program for make.fun bounty "news-image-20261205".
+// Entry program for make.fun bounty "news-image-20261205" (version 2).
 //
 // The newspaper front page for Saturday 5 December 2026 lives in this
 // repository as entry.png (drawn in poster.html, rendered by render.mjs).

@@ -1,4 +1,4 @@
-// Build-time renderer for the news-image-20261205 poster.
+// Build-time renderer for the news-image-20261205 v2 poster.
 //
 // Opens poster.html in headless Chromium (Playwright) and screenshots the
 // 1024x1024 page into entry.png next to this file. The graded program is
